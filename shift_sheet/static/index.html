@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shift Sheet Generator</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <p class="eyebrow">Depot sheet</p>
+      <h1>Shift Sheet Generator</h1>
+    </div>
+    <div class="hours-chip" id="hoursChip">
+      <span>Hours worked</span>
+      <strong id="hoursValue">—</strong>
+      <em id="hoursWords"></em>
+    </div>
+    <div class="actions">
+      <button type="button" id="newSheet">New</button>
+      <button type="button" id="loadTemplate">Template</button>
+      <button type="button" id="loadSplit">Split shift</button>
+      <button type="button" id="loadMeal">With meal</button>
+      <button type="button" id="openJson">Open</button>
+      <button type="button" id="saveJson">Save</button>
+      <button type="button" id="downloadPdf" class="primary">Download PDF</button>
+      <input id="fileInput" type="file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <main>
+    <section class="editor">
+      <p class="rule">
+        Sign on and sign off are filled in at the top, then again at the start and end of each part.
+        Hours are the time from each sign on to its sign off. A break of 30 minutes or more is a meal and is removed.
+        A shorter crib stays in the total.
+      </p>
+
+      <form id="details" class="card">
+        <div class="grid">
+          <label>Shift number
+            <input id="shiftNumber" autocomplete="off" spellcheck="false">
+          </label>
+          <label>Depot
+            <input id="depot" autocomplete="off">
+          </label>
+          <label>Day type
+            <input id="dayType" autocomplete="off" placeholder="Weekdays">
+          </label>
+          <label class="wide">Date line
+            <input id="scheduleNote" autocomplete="off" placeholder="13/10/2018 - SPECIAL">
+          </label>
+        </div>
+        <div class="checks">
+          <label><input id="showClosingNote" type="checkbox"> Closing instruction before the last depot finish</label>
+          <label><input id="showControlled" type="checkbox"> CONTROLLED marking</label>
+        </div>
+      </form>
+
+      <div id="dutyList"></div>
+      <button type="button" id="addDuty" class="add-duty">Add part of shift</button>
+
+      <section class="card breakdown" id="breakdown" hidden></section>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section class="preview" aria-label="Sheet preview">
+      <img id="preview" alt="Preview of the shift sheet">
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
