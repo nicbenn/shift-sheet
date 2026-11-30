@@ -24,9 +24,10 @@ def rasterize(pdf: bytes) -> bytes:
 
 
 def static_dir() -> str:
+    """Editor files live in public/ so Vercel can serve them and the local app can too."""
     if getattr(sys, "frozen", False):
-        return os.path.join(sys._MEIPASS, "shift_sheet", "static")
-    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
+        return os.path.join(sys._MEIPASS, "public")
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public")
 
 
 def create_app() -> Flask:
@@ -76,3 +77,6 @@ def create_app() -> Flask:
         return response
 
     return app
+
+
+app = create_app()

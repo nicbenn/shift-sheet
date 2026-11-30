@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "shift_sheet/server.py": {
+      "maxDuration": 30
+    }
+  }
+}
