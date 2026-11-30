@@ -1,4 +1,6 @@
 .venv/
+node_modules/
+.vercel/
 _preview/
 __pycache__/
 *.pyc
@@ -7,3 +9,4 @@ dist/
 *.spec
 .pytest_cache/
 data/
+.vercel
